@@ -1,70 +1,152 @@
-import React, { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
-const StickerLink = ({ title, url, image, colorClass, initialLeft, initialTop, rotation, containerRef }) => {
-  const lastClickTime = useRef(0);
+function StickerContent({ link, showTagline }) {
+  return (
+    <>
+      {link.image && (
+        <img
+          className="sticker__img"
+          src={link.image}
+          alt=""
+          width="80"
+          height="80"
+          decoding="async"
+          draggable="false"
+        />
+      )}
+      <span className="sticker__title">{link.title}</span>
+      {showTagline && link.tagline && (
+        <span className="sticker__tagline">{link.tagline}</span>
+      )}
+      <span className="sticker__host">{link.host}</span>
+    </>
+  );
+}
 
-  const handleClick = (e) => {
-    e.preventDefault();
+export default function StickerLink({
+  link,
+  mode,
+  position,
+  zIndex,
+  containerRef,
+  onBringToFront,
+  onMeasure,
+}) {
+  const linkRef = useRef(null);
+  const didDragRef = useRef(false);
+  const dragResetTimerRef = useRef(null);
 
-    const currentTime = Date.now();
-    const timeDifference = currentTime - lastClickTime.current;
-
-    if (timeDifference < 400 && timeDifference > 0) {
-      window.open(url, '_blank', 'noopener,noreferrer');
+  useEffect(() => {
+    if (mode !== 'chaos' || !onMeasure || !linkRef.current) {
+      return undefined;
     }
 
-    lastClickTime.current = currentTime;
+    const el = linkRef.current;
+    const reportSize = () => {
+      onMeasure(link.id, {
+        width: el.offsetWidth,
+        height: el.offsetHeight,
+      });
+    };
+
+    reportSize();
+
+    if (typeof ResizeObserver === 'undefined') {
+      return undefined;
+    }
+
+    const observer = new ResizeObserver(reportSize);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mode, link.id, onMeasure]);
+
+  useEffect(() => {
+    return () => {
+      if (dragResetTimerRef.current !== null) {
+        window.clearTimeout(dragResetTimerRef.current);
+      }
+    };
+  }, []);
+
+  const colorModifier = link.colorClass ? ` ${link.colorClass}` : '';
+  const imageModifier = link.image ? ' sticker--with-image' : ' sticker--compact';
+
+  if (mode === 'grid') {
+    return (
+      <li className="sticker-item">
+        <a
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`sticker sticker--grid${colorModifier}${imageModifier}`}
+          style={{ '--grid-tilt': `${link.gridTilt}deg` }}
+        >
+          <StickerContent link={link} showTagline />
+        </a>
+      </li>
+    );
+  }
+
+  const handleChaosClick = (e) => {
+    if (didDragRef.current) {
+      e.preventDefault();
+    }
   };
 
   return (
-    <motion.a
-      href={url}
-      className={`sticker ${colorClass}`}
-      
-      draggable={false}
-      onContextMenu={(e) => e.preventDefault()}
-      
-      drag
-      dragConstraints={containerRef}
-      dragMomentum={false}
-      dragElastic={0.2}
-      
-      initial={{ rotate: rotation, opacity: 0, scale: 0 }}
-      animate={{ 
-        rotate: rotation, 
-        opacity: 1, 
-        scale: 1,
-        zIndex: 10,
-        filter: `drop-shadow(0px 0px 0px rgba(0,0,0,0))`
-      }}
-      whileHover={{ scale: 1.05, zIndex: 50 }}
-      whileTap={{ scale: 0.95, zIndex: 50 }}
-      whileDrag={{ 
-        scale: 1.15, 
-        rotate: rotation + 10,
-        zIndex: 100,
-        filter: `drop-shadow(15px 15px 0px rgba(0,0,0,0.5))`
-      }}
-      transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-      
-      onClick={handleClick}
-      
-      style={{
-        left: initialLeft,
-        top: initialTop,
-        transformOrigin: "bottom right",
-        touchAction: "none", 
-        WebkitTouchCallout: "none",
-        WebkitUserSelect: "none",
-        userSelect: "none",
-        WebkitUserDrag: "none"
-      }}
-    >
-      {image && <img src={image} alt={title} draggable="false" style={{ pointerEvents: 'none' }} />}
-      <span style={{ pointerEvents: 'none' }}>{title}</span>
-    </motion.a>
+    <li className="sticker-item sticker-item--chaos">
+      <motion.a
+        ref={linkRef}
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`sticker sticker--chaos${colorModifier}${imageModifier}`}
+        draggable={false}
+        drag
+        dragConstraints={containerRef}
+        dragMomentum={false}
+        dragElastic={0.15}
+        initial={{ rotate: link.chaosRotation, opacity: 1, scale: 0.94 }}
+        animate={{
+          rotate: link.chaosRotation,
+          opacity: 1,
+          scale: 1,
+        }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.96 }}
+        whileDrag={{
+          scale: 1.1,
+          rotate: link.chaosRotation + 6,
+          filter: 'drop-shadow(12px 12px 0px rgba(0, 0, 0, 0.55))',
+        }}
+        transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+        onDragStart={() => {
+          if (dragResetTimerRef.current !== null) {
+            window.clearTimeout(dragResetTimerRef.current);
+            dragResetTimerRef.current = null;
+          }
+          didDragRef.current = true;
+          if (onBringToFront) {
+            onBringToFront(link.id);
+          }
+        }}
+        onDragEnd={() => {
+          dragResetTimerRef.current = window.setTimeout(() => {
+            didDragRef.current = false;
+            dragResetTimerRef.current = null;
+          }, 120);
+        }}
+        onClick={handleChaosClick}
+        style={{
+          left: position?.left ?? 0,
+          top: position?.top ?? 0,
+          zIndex,
+          transformOrigin: 'center center',
+        }}
+      >
+        <StickerContent link={link} showTagline={false} />
+      </motion.a>
+    </li>
   );
-};
-
-export default StickerLink;
+}

@@ -3,13 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://jimiroi.com/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>JIMIROI | Projects by Nurazim Roizan</title>
     <meta name="description" content="The unhinged, chaotic root hub of Nurazim Roizan's personal projects and creative sandbox. Proceed with caution." />
     <meta name="author" content="Nurazim Roizan" />
     <meta name="keywords" content="Nurazim Roizan, JIMIROI, Web Developer, Creative Developer, Portfolio, Software Engineer" />
-    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" />
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jimiroi.com/" />
@@ -18,11 +23,57 @@
     <meta property="og:image" content="https://jimiroi.com/piyak.png" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://jimiroi.com/" />
-    <meta property="twitter:title" content="JIMIROI | Projects by Nurazim Roizan" />
-    <meta property="twitter:description" content="The unhinged, chaotic root hub of Nurazim Roizan's personal projects and creative sandbox. Proceed with caution." />
-    <meta property="twitter:image" content="https://jimiroi.com/piyak.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://jimiroi.com/" />
+    <meta name="twitter:title" content="JIMIROI | Projects by Nurazim Roizan" />
+    <meta name="twitter:description" content="The unhinged, chaotic root hub of Nurazim Roizan's personal projects and creative sandbox. Proceed with caution." />
+    <meta name="twitter:image" content="https://jimiroi.com/piyak.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://jimiroi.com/#website",
+            "url": "https://jimiroi.com/",
+            "name": "JIMIROI",
+            "description": "The unhinged, chaotic root hub of Nurazim Roizan's personal projects and creative sandbox.",
+            "author": {
+              "@id": "https://jimiroi.com/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://jimiroi.com/#person",
+            "name": "Nurazim Roizan",
+            "alternateName": "JIMIROI",
+            "url": "https://jimiroi.com/",
+            "sameAs": [
+              "https://github.com/NurazimRoizan",
+              "https://www.linkedin.com/in/nurazimroy"
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "name": "Projects and Links by Nurazim Roizan",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Portfolio", "url": "https://portfolio.jimiroi.com" },
+              { "@type": "ListItem", "position": 2, "name": "Pondok Jimi", "url": "https://pondok.jimiroi.com" },
+              { "@type": "ListItem", "position": 3, "name": "Wallo", "url": "https://wallo.jimiroi.com" },
+              { "@type": "ListItem", "position": 4, "name": "PiYak", "url": "https://piyak.jimiroi.com" },
+              { "@type": "ListItem", "position": 5, "name": "GeeyBoard", "url": "https://github.com/NurazimRoizan/GeeyBoard" },
+              { "@type": "ListItem", "position": 6, "name": "Bumbergeist", "url": "https://bumbergeist.jimiroi.com" },
+              { "@type": "ListItem", "position": 7, "name": "The Bench", "url": "https://thebench.vercel.app/" },
+              { "@type": "ListItem", "position": 8, "name": "Mata", "url": "https://nurazimroizan.github.io/Mata/" },
+              { "@type": "ListItem", "position": 9, "name": "GitHub", "url": "https://github.com/NurazimRoizan" },
+              { "@type": "ListItem", "position": 10, "name": "LinkedIn", "url": "https://www.linkedin.com/in/nurazimroy" },
+              { "@type": "ListItem", "position": 11, "name": "not-my-portfolio", "url": "https://404.jimiroi.com" }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root">
@@ -32,28 +83,29 @@
         <p>The unhinged, chaotic root hub of Nurazim Roizan's personal projects and creative sandbox.</p>
         <nav aria-label="Featured Projects">
           <ul>
+            <li><a href="https://portfolio.jimiroi.com">Portfolio</a></li>
             <li>
               <a href="https://pondok.jimiroi.com">
                 Pondok Jimi - Digital Kad Kahwin, GuestSnap Camera &amp; Websites
               </a>
             </li>
-            <li>
-              <a href="https://bumbergeist.jimiroi.com">
-                Bumbergeist - A Cozy Sticker Puzzle Game
-              </a>
-            </li>
+            <li><a href="https://wallo.jimiroi.com">Wallo</a></li>
             <li>
               <a href="https://piyak.jimiroi.com">
                 PiYak — Gamified Poop &amp; Period Tracker for Couples
               </a>
             </li>
-            <li><a href="https://portfolio.jimiroi.com">Portfolio</a></li>
-            <li><a href="https://wallo.jimiroi.com">Wallo</a></li>
-            <li><a href="https://thebench.vercel.app/">The Bench</a></li>
             <li><a href="https://github.com/NurazimRoizan/GeeyBoard">GeeyBoard</a></li>
+            <li>
+              <a href="https://bumbergeist.jimiroi.com">
+                Bumbergeist - A Cozy Sticker Puzzle Game
+              </a>
+            </li>
+            <li><a href="https://thebench.vercel.app/">The Bench</a></li>
             <li><a href="https://nurazimroizan.github.io/Mata/">Mata</a></li>
             <li><a href="https://github.com/NurazimRoizan">GitHub Profile</a></li>
             <li><a href="https://www.linkedin.com/in/nurazimroy">LinkedIn</a></li>
+            <li><a href="https://404.jimiroi.com">not-my-portfolio</a></li>
           </ul>
         </nav>
       </header>
@@ -65,13 +117,17 @@
         <p>The unhinged, chaotic root hub of Nurazim Roizan's personal projects and creative sandbox.</p>
         <h2>Featured Projects</h2>
         <ul>
-          <li><a href="https://pondok.jimiroi.com" style="color: #00ffff;">Pondok Jimi - Digital Kad Kahwin, GuestSnap Camera &amp; Websites</a></li>
-          <li><a href="https://bumbergeist.jimiroi.com" style="color: #00ffff;">Bumbergeist - A Cozy Sticker Puzzle Game</a></li>
-          <li><a href="https://piyak.jimiroi.com" style="color: #00ffff;">PiYak — Gamified Poop &amp; Period Tracker for Couples</a></li>
           <li><a href="https://portfolio.jimiroi.com" style="color: #00ffff;">Portfolio</a></li>
+          <li><a href="https://pondok.jimiroi.com" style="color: #00ffff;">Pondok Jimi - Digital Kad Kahwin, GuestSnap Camera &amp; Websites</a></li>
           <li><a href="https://wallo.jimiroi.com" style="color: #00ffff;">Wallo</a></li>
-          <li><a href="https://thebench.vercel.app/" style="color: #00ffff;">The Bench</a></li>
+          <li><a href="https://piyak.jimiroi.com" style="color: #00ffff;">PiYak — Gamified Poop &amp; Period Tracker for Couples</a></li>
           <li><a href="https://github.com/NurazimRoizan/GeeyBoard" style="color: #00ffff;">GeeyBoard</a></li>
+          <li><a href="https://bumbergeist.jimiroi.com" style="color: #00ffff;">Bumbergeist - A Cozy Sticker Puzzle Game</a></li>
+          <li><a href="https://thebench.vercel.app/" style="color: #00ffff;">The Bench</a></li>
+          <li><a href="https://nurazimroizan.github.io/Mata/" style="color: #00ffff;">Mata</a></li>
+          <li><a href="https://github.com/NurazimRoizan" style="color: #00ffff;">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/nurazimroy" style="color: #00ffff;">LinkedIn</a></li>
+          <li><a href="https://404.jimiroi.com" style="color: #00ffff;">not-my-portfolio</a></li>
         </ul>
       </div>
     </noscript>

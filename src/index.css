@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap');
-
 :root {
   --color-bg: #111111;
   --color-text: #ffffff;
@@ -9,149 +7,463 @@
   --color-black: #000000;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Space Grotesk', sans-serif;
 }
 
 body {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   background-color: var(--color-bg);
   color: var(--color-text);
-  overflow: hidden;
-  user-select: none;
-  background-image: radial-gradient(rgba(255, 0, 255, 0.2) 2px, transparent 2px),
-    radial-gradient(rgba(0, 255, 255, 0.2) 2px, transparent 2px);
+  min-block-size: 100dvh;
+  overflow-x: clip;
+  overflow-y: auto;
+  background-image:
+    radial-gradient(rgba(255, 0, 255, 0.22) 2px, transparent 2px),
+    radial-gradient(rgba(0, 255, 255, 0.22) 2px, transparent 2px);
   background-size: 60px 60px;
   background-position: 0 0, 30px 30px;
 }
 
 #root {
-  width: 100vw;
-  height: 100vh;
-  position: relative;
+  inline-size: 100%;
+  min-block-size: 100dvh;
+}
+
+/* ===========================
+   SHARED HERO & CONTROLS
+   =========================== */
+
+.hero-title {
+  font-size: clamp(3.25rem, 1.75rem + 5.5vw, 6.25rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--color-text);
+  text-shadow: 8px 8px 0 var(--color-pink), -8px -8px 0 var(--color-cyan);
+  white-space: nowrap;
+}
+
+.hero-subtitle {
+  margin-block-start: 0.85rem;
+  font-size: clamp(0.75rem, 0.68rem + 0.35vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-yellow);
+  background: var(--color-black);
+  border: 2px solid var(--color-text);
+  padding: 0.3rem 0.75rem;
+  display: inline-block;
+}
+
+.dock-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.38rem 0.72rem;
+  border: 2px solid var(--color-text);
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, translate 0.15s ease;
+}
+
+.dock-btn:hover {
+  background: var(--color-text);
+  color: var(--color-black);
+}
+
+.dock-btn--accent {
+  background: var(--color-yellow);
+  color: var(--color-black);
+  border-color: var(--color-yellow);
+}
+
+.dock-btn--accent:hover {
+  background: var(--color-cyan);
+  border-color: var(--color-cyan);
+  color: var(--color-black);
+}
+
+.dock-btn:focus-visible,
+.sticker:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 4px;
+}
+
+/* ===========================
+   STICKER CARDS
+   =========================== */
+
+.sticker-item {
+  list-style: none;
 }
 
 .sticker {
-  border: 6px solid var(--color-black);
+  border: 4px solid var(--color-black);
   background-color: var(--color-text);
   color: var(--color-black);
-  padding: 1rem 1.5rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  text-transform: uppercase;
   text-decoration: none;
-  cursor: grab;
-  position: absolute;
-  box-shadow: 8px 8px 0px var(--color-pink);
+  font-weight: 700;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  z-index: 10;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  justify-content: center;
+  gap: 0.45rem;
+  box-shadow: 6px 6px 0 var(--color-pink);
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    rotate 0.18s ease,
+    translate 0.18s ease;
 }
 
-.sticker:active {
-  cursor: grabbing;
-}
-
-.sticker img {
-  width: 100px;
-  height: 100px;
-  object-fit: cover;
-  border: 4px solid var(--color-black);
-  background: white;
+.sticker.pink {
+  box-shadow: 6px 6px 0 var(--color-pink);
 }
 
 .sticker.cyan {
-  box-shadow: 8px 8px 0px var(--color-cyan);
+  box-shadow: 6px 6px 0 var(--color-cyan);
 }
 
 .sticker.yellow {
-  box-shadow: 8px 8px 0px var(--color-yellow);
+  box-shadow: 6px 6px 0 var(--color-yellow);
 }
 
 .sticker.black {
-  box-shadow: 8px 8px 0px var(--color-black);
+  box-shadow: 6px 6px 0 var(--color-black);
   border-color: var(--color-cyan);
 }
 
 .sticker:hover {
   background-color: var(--color-yellow);
-  box-shadow: 12px 12px 0px var(--color-pink);
+  box-shadow: 9px 9px 0 var(--color-pink);
 }
 
 .sticker.cyan:hover {
-  box-shadow: 12px 12px 0px var(--color-cyan);
+  box-shadow: 9px 9px 0 var(--color-cyan);
 }
 
 .sticker.yellow:hover {
-  box-shadow: 12px 12px 0px var(--color-yellow);
+  box-shadow: 9px 9px 0 var(--color-yellow);
 }
 
-.header-title {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 10vw;
-  line-height: 1;
-  text-align: center;
+.sticker.black:hover {
+  box-shadow: 9px 9px 0 var(--color-cyan);
+}
+
+.sticker__img {
+  display: block;
+  inline-size: clamp(56px, 14vw, 80px);
+  block-size: clamp(56px, 14vw, 80px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid var(--color-black);
+  background: #ffffff;
   pointer-events: none;
-  text-shadow: 10px 10px 0px var(--color-pink), -10px -10px 0px var(--color-cyan);
-  color: var(--color-text);
-  z-index: 0;
-  white-space: nowrap;
 }
 
-.instruction {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 1.5rem;
-  color: var(--color-yellow);
+.sticker__title {
+  font-size: clamp(0.9rem, 0.78rem + 0.65vw, 1.15rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.sticker__tagline {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  color: #222222;
+  pointer-events: none;
+}
+
+.sticker__host {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  padding: 0.12rem 0.42rem;
   background: var(--color-black);
-  padding: 0.5rem 1rem;
-  border: 4px solid var(--color-text);
+  color: var(--color-cyan);
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   pointer-events: none;
-  text-align: center;
+}
+
+/* ===========================
+   CHAOS BOARD MODE (DESKTOP)
+   =========================== */
+
+.app--chaos {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100dvh;
+  overflow: clip;
+  user-select: none;
+}
+
+.canvas-hero {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  place-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.canvas-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.canvas-main {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.chaos-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sticker-item--chaos {
+  display: contents;
+}
+
+.sticker--chaos {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+  padding: 0.72rem 0.95rem;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.sticker--chaos:active {
+  cursor: grabbing;
+}
+
+.sticker--chaos.sticker--with-image {
+  inline-size: 172px;
+}
+
+.sticker--chaos.sticker--with-image .sticker__img {
+  inline-size: 76px;
+  block-size: 76px;
+}
+
+.sticker--chaos.sticker--compact {
+  padding: 0.6rem 0.95rem;
   white-space: nowrap;
 }
 
-/* Mobile Optimizations */
-@media (max-width: 768px) {
-  .header-title {
-    font-size: 13vw;
-    text-shadow: 6px 6px 0px var(--color-pink), -6px -6px 0px var(--color-cyan);
-  }
-  .sticker {
-    padding: 0.5rem 0.75rem;
-    font-size: 1rem;
-    border-width: 3px;
-    box-shadow: 4px 4px 0px var(--color-pink);
-    gap: 0.25rem;
-  }
-  .sticker.cyan { box-shadow: 4px 4px 0px var(--color-cyan); }
-  .sticker.yellow { box-shadow: 4px 4px 0px var(--color-yellow); }
-  .sticker.black { box-shadow: 4px 4px 0px var(--color-black); }
-  
-  .sticker:hover { box-shadow: 6px 6px 0px var(--color-pink); }
-  .sticker.cyan:hover { box-shadow: 6px 6px 0px var(--color-cyan); }
-  .sticker.yellow:hover { box-shadow: 6px 6px 0px var(--color-yellow); }
+.control-dock {
+  position: absolute;
+  inset-block-end: 1.15rem;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: var(--color-black);
+  border: 3px solid var(--color-text);
+  padding: 0.45rem 0.75rem;
+  box-shadow: 6px 6px 0 var(--color-cyan);
+  white-space: nowrap;
+}
 
-  .sticker img {
-    width: 50px;
-    height: 50px;
-    border-width: 3px;
+.dock-hint {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-yellow);
+}
+
+/* ===========================
+   GRID MODE (MOBILE / TABLET / TOGGLE)
+   =========================== */
+
+.app--grid {
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(1.75rem, 5vw, 3.25rem) clamp(2rem, 5vw, 3rem);
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.header-mode-btn {
+  margin-block-start: 1rem;
+}
+
+.board-main {
+  inline-size: 100%;
+  max-inline-size: 58rem;
+  flex: 1 0 auto;
+}
+
+.board-main nav {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.board-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.section-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+  align-self: flex-start;
+  background: var(--color-black);
+  border: 2px solid var(--color-cyan);
+  padding: 0.22rem 0.6rem;
+}
+
+.sticker-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sticker-grid--projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.15rem, 3.5vw, 1.75rem);
+  align-items: stretch;
+}
+
+.sticker-grid--projects .sticker-item {
+  display: flex;
+}
+
+.sticker-grid--compact {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  justify-content: center;
+  gap: clamp(0.95rem, 2.5vw, 1.35rem);
+}
+
+.sticker--grid {
+  position: relative;
+  min-inline-size: 0;
+  padding: 0.9rem 0.85rem;
+  rotate: var(--grid-tilt, 0deg);
+}
+
+.sticker-grid--projects .sticker--grid {
+  inline-size: 100%;
+}
+
+.sticker-grid--compact .sticker--grid {
+  padding: 0.72rem 1rem;
+}
+
+.sticker--grid:hover,
+.sticker--grid:focus-visible {
+  rotate: 0deg;
+  translate: 0 -4px;
+}
+
+.site-footer {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+  padding-block-start: 0.5rem;
+}
+
+/* ===========================
+   BREAKPOINTS & PREFERENCES
+   =========================== */
+
+@media (max-width: 767px) {
+  .hero-title {
+    text-shadow: 5px 5px 0 var(--color-pink), -5px -5px 0 var(--color-cyan);
   }
-  .instruction {
-    font-size: 0.9rem;
-    bottom: 3rem;
+
+  .hero-subtitle {
+    letter-spacing: 0.08em;
+    max-inline-size: 92vw;
+  }
+
+  .sticker {
     border-width: 3px;
-    white-space: normal;
-    max-width: 90vw;
+    box-shadow: 4px 4px 0 var(--color-pink);
+  }
+
+  .sticker.cyan {
+    box-shadow: 4px 4px 0 var(--color-cyan);
+  }
+
+  .sticker.yellow {
+    box-shadow: 4px 4px 0 var(--color-yellow);
+  }
+
+  .sticker.black {
+    box-shadow: 4px 4px 0 var(--color-black);
+  }
+}
+
+@media (max-width: 359px) {
+  .sticker-grid--projects {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .sticker-grid--projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker--grid {
+    rotate: 0deg;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .sticker--grid:hover,
+  .sticker--grid:focus-visible {
+    translate: none;
   }
 }

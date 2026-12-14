@@ -1,117 +1,165 @@
-import React, { useEffect, useState, useRef, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { MotionConfig, motion } from 'framer-motion';
 import StickerLink from './components/StickerLink';
-import { motion } from 'framer-motion';
+import { LINKS } from './data/links';
+import { computeChaosLayout } from './utils/layoutStickers';
 
-const links = [
-  { id: 1, title: 'Portfolio', url: 'https://portfolio.jimiroi.com', image: '/cat.png', colorClass: 'cyan', rotation: -12 },
-  { id: 2, title: 'PiYak', url: 'https://piyak.jimiroi.com', image: '/piyak.png', colorClass: '', rotation: 15 },
-  { id: 3, title: 'GeeyBoard', url: 'https://github.com/NurazimRoizan/GeeyBoard', image: '/smiley.png', colorClass: 'yellow', rotation: -5 },
-  { id: 4, title: 'The Bench', url: 'https://thebench.vercel.app/', image: null, colorClass: 'black', rotation: 8 },
-  { id: 5, title: 'Mata', url: 'https://nurazimroizan.github.io/Mata/', image: null, colorClass: 'cyan', rotation: -20 },
-  { id: 6, title: 'LinkedIn', url: 'https://www.linkedin.com/in/nurazimroy', image: null, colorClass: '', rotation: 12 },
-  { id: 7, title: 'GitHub', url: 'https://github.com/NurazimRoizan', image: null, colorClass: 'black', rotation: -8 },
-  { id: 8, title: 'not-my-portfolio', url: 'https://404.jimiroi.com', image: null, colorClass: 'yellow', rotation: 25 },
-  { id: 9, title: 'Wallo', url: 'https://wallo.jimiroi.com', image: '/wallo.png', colorClass: 'cyan', rotation: -15 },
-  { id: 10, title: 'Pondok Jimi', url: 'https://pondok.jimiroi.com', image: '/pondok.svg', colorClass: 'yellow', rotation: 6 },
-  { id: 11, title: 'Bumbergeist', url: 'https://bumbergeist.jimiroi.com', image: '/bumbergeist.png', colorClass: '', rotation: -10 },
-];
+const PROJECT_LINKS = LINKS.filter((item) => item.category === 'project');
+const COMPACT_LINKS = LINKS.filter((item) => item.category === 'link');
+
+function getViewportSize() {
+  if (typeof window === 'undefined') {
+    return { width: 1280, height: 800 };
+  }
+  return { width: window.innerWidth, height: window.innerHeight };
+}
 
 function App() {
-  const [windowSize, setWindowSize] = useState({ width: 0, height: 0 });
+  const [viewport, setViewport] = useState(getViewportSize);
+  const [viewPreference, setViewPreference] = useState('auto');
+  const [measuredSizes, setMeasuredSizes] = useState({});
+  const [resetNonce, setResetNonce] = useState(0);
+  const [zMap, setZMap] = useState({});
+
   const containerRef = useRef(null);
+  const topZRef = useRef(20);
 
   useEffect(() => {
-    setWindowSize({ width: window.innerWidth, height: window.innerHeight });
-    const handleResize = () => setWindowSize({ width: window.innerWidth, height: window.innerHeight });
+    const handleResize = () => {
+      setViewport(getViewportSize());
+    };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const stickerPositions = useMemo(() => {
-    if (windowSize.width === 0) return links.map(() => ({ left: 0, top: 0 }));
-
-    const isMobile = windowSize.width < 768;
-
-    // Define "controlled chaos" percentages for desktop (x: vw, y: vh)
-    const desktopCoords = [
-      { x: 8, y: 10 },   // Portfolio
-      { x: 75, y: 8 },   // PiYak
-      { x: 5, y: 45 },   // GeeyBoard
-      { x: 82, y: 38 },  // The Bench (pushed further right and up to avoid title)
-      { x: 12, y: 75 },  // Mata
-      { x: 72, y: 78 },  // LinkedIn
-      { x: 32, y: 12 },  // GitHub
-      { x: 45, y: 80 },  // not-my-portfolio
-      { x: 40, y: 25 },  // Wallo
-      { x: 56, y: 12 },  // Pondok Jimi
-      { x: 25, y: 66 },  // Bumbergeist
-    ];
-
-    // Define "controlled chaos" percentages for mobile (x: vw, y: vh)
-    // Mobile layout dodges the center (y roughly 40-60 is avoided)
-    const mobileCoords = [
-      { x: 5, y: 5 },    // Portfolio
-      { x: 55, y: 8 },   // PiYak
-      { x: 15, y: 22 },  // GeeyBoard
-      { x: 60, y: 28 },  // The Bench
-      { x: 5, y: 65 },   // Mata
-      { x: 55, y: 62 },  // LinkedIn
-      { x: 18, y: 82 },  // GitHub
-      { x: 50, y: 85 },  // not-my-portfolio
-      { x: 35, y: 15 },  // Wallo
-      { x: 8, y: 34 },   // Pondok Jimi
-      { x: 58, y: 73 },  // Bumbergeist
-    ];
-
-    const coords = isMobile ? mobileCoords : desktopCoords;
-
-    return links.map((link, index) => {
-      // Fallback in case we add more links than predefined coords
-      if (index >= coords.length) {
-        return { 
-          left: Math.random() * (windowSize.width * 0.8), 
-          top: Math.random() * (windowSize.height * 0.8) 
-        };
+  const handleMeasure = useCallback((id, size) => {
+    setMeasuredSizes((prev) => {
+      const existing = prev[id];
+      if (existing && existing.width === size.width && existing.height === size.height) {
+        return prev;
       }
-      
-      const c = coords[index];
-      // Convert vw/vh percentages to absolute pixels for Framer Motion constraints to work
-      return {
-        left: (c.x / 100) * windowSize.width,
-        top: (c.y / 100) * windowSize.height
-      };
+      return { ...prev, [id]: size };
     });
-  }, [windowSize.width, windowSize.height]);
+  }, []);
+
+  const handleBringToFront = useCallback((id) => {
+    topZRef.current += 1;
+    const nextZ = topZRef.current;
+    setZMap((prev) => ({ ...prev, [id]: nextZ }));
+  }, []);
+
+  const handleResetBoard = useCallback(() => {
+    setResetNonce((n) => n + 1);
+    setZMap({});
+  }, []);
+
+  const chaosLayout = useMemo(
+    () => computeChaosLayout(LINKS, viewport, measuredSizes),
+    [viewport, measuredSizes],
+  );
+
+  const canUseChaos = chaosLayout.fits;
+  const activeMode = canUseChaos && viewPreference !== 'grid' ? 'chaos' : 'grid';
+
+  if (activeMode === 'chaos') {
+    return (
+      <MotionConfig reducedMotion="user">
+        <div ref={containerRef} className="app app--chaos">
+          <header className="canvas-hero">
+            <motion.div
+              className="canvas-hero__inner"
+              initial={{ scale: 0.9 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.55, type: 'spring', bounce: 0.4 }}
+            >
+              <h1 className="hero-title">JIMIROI</h1>
+              <p className="hero-subtitle">PROJECTS BY NURAZIM ROIZAN</p>
+            </motion.div>
+          </header>
+
+          <main className="canvas-main">
+            <nav aria-label="Projects and links">
+              <ul role="list" className="chaos-list">
+                {LINKS.map((link) => (
+                  <StickerLink
+                    key={`${link.id}-${resetNonce}`}
+                    link={link}
+                    mode="chaos"
+                    position={chaosLayout.positionsById[link.id]}
+                    zIndex={zMap[link.id] ?? 10}
+                    containerRef={containerRef}
+                    onBringToFront={handleBringToFront}
+                    onMeasure={handleMeasure}
+                  />
+                ))}
+              </ul>
+            </nav>
+          </main>
+
+          <div className="control-dock" role="region" aria-label="Board controls">
+            <span className="dock-hint">DRAG STICKERS • CLICK TO OPEN</span>
+            <button type="button" className="dock-btn" onClick={handleResetBoard}>
+              RESET
+            </button>
+            <button
+              type="button"
+              className="dock-btn dock-btn--accent"
+              onClick={() => setViewPreference('grid')}
+            >
+              GRID VIEW
+            </button>
+          </div>
+        </div>
+      </MotionConfig>
+    );
+  }
 
   return (
-    <div ref={containerRef} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100vw', height: '100dvh', position: 'relative', overflow: 'hidden' }}>
-      <motion.div 
-        className="header-title"
-        initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, type: 'spring', bounce: 0.5 }}
-      >
-        JIMIROI
-      </motion.div>
-      <div className="instruction">DRAG 'EM. DOUBLE TAP TO OPEN.</div>
-      
-      {windowSize.width > 0 && links.map((link, index) => {
-        const pos = stickerPositions[index];
-        return (
-          <StickerLink
-            key={link.id}
-            title={link.title}
-            url={link.url}
-            image={link.image}
-            colorClass={link.colorClass}
-            initialLeft={pos.left}
-            initialTop={pos.top}
-            rotation={link.rotation}
-            containerRef={containerRef}
-          />
-        );
-      })}
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="app app--grid">
+        <header className="site-header">
+          <h1 className="hero-title hero-title--grid">JIMIROI</h1>
+          <p className="hero-subtitle">CREATIVE SANDBOX &amp; PROJECTS BY NURAZIM ROIZAN</p>
+          {canUseChaos && (
+            <button
+              type="button"
+              className="dock-btn dock-btn--accent header-mode-btn"
+              onClick={() => setViewPreference('chaos')}
+            >
+              CHAOS BOARD
+            </button>
+          )}
+        </header>
+
+        <main className="board-main">
+          <nav aria-label="Projects and links">
+            <section aria-labelledby="projects-heading" className="board-section">
+              <h2 id="projects-heading" className="section-label">
+                PROJECTS
+              </h2>
+              <ul role="list" className="sticker-grid sticker-grid--projects">
+                {PROJECT_LINKS.map((link) => (
+                  <StickerLink key={link.id} link={link} mode="grid" />
+                ))}
+              </ul>
+            </section>
+
+            <section aria-labelledby="more-heading" className="board-section">
+              <h2 id="more-heading" className="section-label">
+                LABS &amp; SOCIALS
+              </h2>
+              <ul role="list" className="sticker-grid sticker-grid--compact">
+                {COMPACT_LINKS.map((link) => (
+                  <StickerLink key={link.id} link={link} mode="grid" />
+                ))}
+              </ul>
+            </section>
+          </nav>
+        </main>
+
+        <footer className="site-footer">Nurazim Roizan • jimiroi.com</footer>
+      </div>
+    </MotionConfig>
   );
 }
 
